@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.env
+*.log
+*.tmp
+*.zip
+*.mp4
+node_modules/
+dist/
+build/

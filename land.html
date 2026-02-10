@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vision Pre-Screen — Landolt C</title>
+
+  <!-- Styles: your clinic theme + animations + layout -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #2d9d78;
+      --primary-light: #3db689;
+      --primary-dark: #1f7a5a;
+      --bg-main: #0a1a16;
+      --bg-card: #0f2721;
+      --bg-card-light: #132e27;
+      --text-primary: #f0fdf8;
+      --text-secondary: #9cb8ae;
+      --text-muted: #6a8579;
+      --accent: #4ade80;
+      --accent-red: #f87171;
+      --glass: rgba(45, 157, 120, 0.05);
+      --glass-border: rgba(45, 157, 120, 0.1);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 24px rgba(45, 157, 120, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-main) 0%, #0d1f1b 50%, #081512 100%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(45, 157, 120, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(74, 222, 128, 0.05) 0%, transparent 50%);
+      animation: bgShift 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes bgShift {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      50% {
+        transform: translate(3%, 3%) rotate(2deg);
+      }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== Header ========== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding: 20px 28px;
+      padding-top: 50px;
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-light) 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+    }
+
+    .brand-icon::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius-md);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+
+    .brand:hover .brand-icon::before {
+      opacity: 0.3;
+    }
+
+    .brand-text h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .outline {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid var(--glass-border);
+    }
+
+    .outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+      box-shadow: 0 0 20px rgba(45, 157, 120, 0.2);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow), var(--shadow-md);
+    }
+
+    /* ========== Main Layout ========== */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .left-panel,
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ========== Video Card ========== */
+    .video-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-light) 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(45, 157, 120, 0.03) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16/9;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    video#video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      display: block;
+    }
+
+    canvas#overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .video-overlay-ui {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .status-badge {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ========== Info Cards ========== */
+    .settings-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-light) 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .settings-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border-color: rgba(45, 157, 120, 0.3);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: linear-gradient(180deg, var(--primary-light), var(--primary-dark));
+      border-radius: 4px;
+    }
+
+    .voice-state {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(45, 157, 120, 0.05);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* ========== Progress ========== */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--accent) 100%);
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      border-radius: 20px;
+      box-shadow: 0 0 12px rgba(45, 157, 120, 0.5);
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .progress-text {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .progress-value {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    /* ========== Action Buttons ========== */
+    .answer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-action {
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .success {
+      background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+      color: white;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .success:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.4);
+    }
+
+    .danger {
+      background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+      color: white;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+    }
+
+    .danger:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 24px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-action::before {
+      content: '✓';
+      position: absolute;
+      font-size: 40px;
+      opacity: 0;
+      transform: scale(0) rotate(45deg);
+      transition: all 0.4s ease;
+    }
+
+    .btn-action:active::before {
+      opacity: 0.3;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* ========== Test Display ========== */
+    .card test-stage fade-in {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-light) 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card test-stage fade-in::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(45, 157, 120, 0.05) 0%, transparent 70%);
+      animation: testPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes testPulse {
+
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    #optotypeCanvas {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ========== Stats Grid ========== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: rgba(45, 157, 120, 0.05);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(45, 157, 120, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      background: rgba(45, 157, 120, 0.08);
+      border-color: rgba(45, 157, 120, 0.2);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    /* ========== Instructions ========== */
+    .card {
+      background: linear-gradient(135deg, rgba(45, 157, 120, 0.08) 0%, rgba(45, 157, 120, 0.03) 100%);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(45, 157, 120, 0.15);
+      border-left: 4px solid var(--primary);
+      margin-top: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .card strong {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    /* ========== Results Card ========== */
+    .results-card {
+      background: linear-gradient(135deg, #0f2721 0%, #132e27 100%);
+      border-radius: var(--radius-xl);
+      border: 2px solid var(--primary);
+      padding: 28px;
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(45, 157, 120, 0.2);
+      animation: resultSlideIn 0.6s ease-out;
+    }
+
+    @keyframes resultSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .results-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .results-card h3::before {
+      content: '✓';
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+    }
+
+    .result-summary {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .result-summary strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .recommendation-box {
+      background: rgba(74, 222, 128, 0.1);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+      margin-top: 16px;
+    }
+
+    .recommendation-box p {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      margin-top: 32px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--glass-border);
+      animation: fadeIn 1s ease-out 0.4s both;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 1024px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .brand {
+        flex-direction: column;
+      }
+
+      .header-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .answer-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== Loading Animation ========== */
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(45, 157, 120, 0.2);
+      border-top-color: var(--primary-light);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #2ecc71;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #2ecc71;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background: #fff;
+      min-width: 200px;
+      border-radius: 8px;
+      padding: 15px 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .dropdown::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 0;
+      height: 10px;
+      width: 100%;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 20px;
+      color: #333;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+
+    .dropdown a:hover {
+      background: #f5f5f5;
+      color: #2ecc71;
+      padding-left: 25px;
+    }
+
+    nav ul li:hover .dropdown {
+      display: block;
+    }
+
+    .menu-btn {
+      display: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">Optiplus.</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#about">About Us ▾</a>
+          <div class="dropdown">
+            <a href="faq.html">FAQ</a>
+            <a href="docter2.html">Our Doctors</a>
+            <a href="#footer">Contact Us</a>
+            <a href="#guide">Guide / Help</a>
+          </div>
+        </li>
+        <li>
+          <a href="#features">Features ▾</a>
+          <div class="dropdown">
+            <a href="#eye-test">Eye Test</a>
+            <a href="#results">Results</a>
+            <a href="shop.html">Shop</a>
+            <a href="#appoint">Make Appointments</a>
+          </div>
+        </li>
+      </ul>
+      <div class="menu-btn">☰</div>
+    </nav>
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">👁</div>
+        <div class="brand-text">
+          <h1>Vision Pre-Screen</h1>
+          <p>Professional Landolt C Assessment — Acuity & Refractive Power</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="restartBtn" class="btn outline">↻ Restart Test</button>
+        <button id="downloadBtn" class="btn primary">📄 Download Report</button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main">
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <!-- Video Card -->
+        <div class="video-card">
+          <div class="canvas-wrap">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div class="video-overlay-ui">
+              <div class="status-badge">
+                <span id="statusBadgeText">Initializing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Status -->
+        <div class="settings-card">
+          <div class="card-title">📢 System Message</div>
+          <div class="voice-state" id="voiceState">Initializing camera and face detection model...</div>
+        </div>
+
+        <!-- Progress -->
+        <div class="settings-card">
+          <div class="card-title">📊 Test Progress</div>
+          <div class="progress-section">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-info">
+              <span class="progress-text" id="progressText">Distance: Calibrating...</span>
+              <span class="progress-value" id="progressPercent">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="answer-row">
+          <button id="yesBtn" class="btn-action success">
+            <span>✓</span>
+            <span>Yes (Nod)</span>
+          </button>
+          <button id="noBtn" class="btn-action danger">
+            <span>✗</span>
+            <span>No (Shake)</span>
+          </button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="card">
+          <div class="hint">
+            <p><strong>Instructions:</strong> Nod your head for <strong>YES</strong>, shake for <strong>NO</strong>. You
+              can also use the buttons if gesture detection needs assistance.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <!-- Test Display -->
+        <div class="card test-stage fade-in">
+          <canvas id="optotypeCanvas" width="800" height="320" aria-label="Optotype Display"></canvas>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="settings-card">
+          <div class="card-title">📈 Current Status</div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-label">State</div>
+              <div class="stat-value" id="stateText">Ready</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Distance</div>
+              <div class="stat-value" id="distanceText">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Countdown</div>
+              <div class="stat-value" id="countdownText">—</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Line</div>
+              <div class="stat-value"><span id="currentLine">—</span> / 8</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Attempt</div>
+              <div class="stat-value" id="currentLetter">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="results-card" id="resultCard" hidden>
+          <h3>Assessment Complete</h3>
+          <div class="result-summary" id="resultSummary"></div>
+          <div class="recommendation-box">
+            <p id="recommendation"></p>
+          </div>
+
+          <button id="gotoResults" class="btn btn-success" style="margin-top:14px;">
+            View Detailed Results →
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      ⚕ This is a screening tool for preliminary assessment only — not a substitute for professional medical diagnosis.
+      For clinical prescription and comprehensive eye examination, please consult a licensed optometrist or
+      ophthalmologist.
+      ⚡This test evaluates distance vision only and may not detect farsightedness, presbyopia, or astigmatism.
+    </footer>
+  </div>
+
+  <!-- mediapipe + jsPDF -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+  
+    <script type="module">
+import vision from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
+const { FaceLandmarker, FilesetResolver } = vision;
+
+/* ---------- CONFIG ---------- */
+const REAL_IPD_CM = 6.3;
+const CALIB_DIST_CM = 35;
+const TARGET_DIST_CM = 100;
+const TOL_CM = 5;
+const STAND_STILL_MS = 3000;
+const gestureCooldown = 1200;
+
+/* ---------- DOM ---------- */
+const video = document.getElementById("video");
+const overlay = document.getElementById("overlay");
+const ctxOverlay = overlay.getContext("2d");
+const optoCanvas = document.getElementById("optotypeCanvas");
+const optoCtx = optoCanvas.getContext("2d");
+
+const stateText = document.getElementById("stateText");
+const distanceText = document.getElementById("distanceText");
+const countdownText = document.getElementById("countdownText");
+const voiceState = document.getElementById("voiceState");
+const currentLineEl = document.getElementById("currentLine");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+/* ---------- STATE ---------- */
+let faceLandmarker;
+let focalLength = null;
+let standStillStart = null;
+let distanceReady = false;
+let snellenRunning = false;
+let currentLine = 0;
+let lastGestureTime = 0;
+
+/* ---------- SNELLEN ---------- */
+const SNELLEN_DEN = [200, 100, 70, 50, 40, 30, 25, 20];
+let currentGapDir = 0;
+
+/* ---------- SPEAK ---------- */
+function speak(msg) {
+  voiceState.innerText = msg;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+}
+
+/* ---------- CALIBRATION ---------- */
+function calibrateFocal(eyePx) {
+  focalLength = (eyePx * CALIB_DIST_CM) / REAL_IPD_CM;
+  speak("Calibration complete. Step back to one meter.");
+}
+
+function estimateDistanceCm(eyePx) {
+  if (!focalLength) return null;
+  return (REAL_IPD_CM * focalLength) / eyePx;
+}
+
+/* ---------- DRAW ---------- */
+function drawLandolt(sizePx, dir) {
+  optoCtx.clearRect(0, 0, optoCanvas.width, optoCanvas.height);
+  optoCtx.save();
+  optoCtx.translate(optoCanvas.width / 2, optoCanvas.height / 2);
+
+  const r = sizePx / 2;
+  const t = sizePx / 5;
+  const gap = Math.PI / 6;
+  const angles = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+
+  optoCtx.beginPath();
+  optoCtx.arc(0, 0, r - t / 2, angles[dir] + gap, angles[dir] + 2 * Math.PI - gap);
+  optoCtx.lineWidth = t;
+  optoCtx.strokeStyle = "#fff";
+  optoCtx.stroke();
+
+  optoCtx.restore();
+}
+
+/* ---------- TEST ---------- */
+function showOptotype() {
+  currentGapDir = Math.floor(Math.random() * 4);
+  drawLandolt(160 - currentLine * 14, currentGapDir);
+  currentLineEl.innerText = currentLine + 1;
+}
+
+function startTest() {
+  snellenRunning = true;
+  speak("Test started. Nod for yes, shake for no.");
+  showOptotype();
+}
+
+function resetAll() {
+  focalLength = null;
+  standStillStart = null;
+  distanceReady = false;
+  snellenRunning = false;
+  currentLine = 0;
+  countdownText.innerText = "—";
+  stateText.innerText = "Calibrating";
+  speak("Restarted. Please move close for calibration.");
+}
+
+/* ---------- INIT ---------- */
+async function init() {
+  const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+  video.srcObject = stream;
+  await video.play();
+
+  overlay.width = video.videoWidth;
+  overlay.height = video.videoHeight;
+
+  const resolver = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm"
+  );
+
+  faceLandmarker = await FaceLandmarker.createFromOptions(resolver, {
+    baseOptions: {
+      modelAssetPath:
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+    },
+    runningMode: "VIDEO",
+    numFaces: 1
+  });
+
+  resetAll();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- MAIN LOOP ---------- */
+function loop() {
+  const now = performance.now();
+  const res = faceLandmarker.detectForVideo(video, now);
+
+  if (res.faceLandmarks.length) {
+    const lm = res.faceLandmarks[0];
+    const l = lm[33], r = lm[263];
+    const eyePx = Math.hypot(
+      (l.x - r.x) * video.videoWidth,
+      (l.y - r.y) * video.videoHeight
+    );
+
+    if (!focalLength && eyePx > 55) calibrateFocal(eyePx);
+
+    if (focalLength) {
+      const dist = estimateDistanceCm(eyePx);
+      distanceText.innerText = `${Math.round(dist)} cm`;
+
+      /* 🔒 HARD GATE */
+      if (!snellenRunning) {
+        if (Math.abs(dist - TARGET_DIST_CM) <= TOL_CM) {
+          if (!standStillStart) {
+            standStillStart = now;
+            speak("Hold still for three seconds.");
+          }
+          const elapsed = now - standStillStart;
+          countdownText.innerText = Math.ceil((STAND_STILL_MS - elapsed) / 1000);
+
+          if (elapsed >= STAND_STILL_MS) {
+            distanceReady = true;
+            countdownText.innerText = "✔";
+            startTest();
+          }
+        } else {
+          standStillStart = null;
+          countdownText.innerText = "—";
+          stateText.innerText = "Move to 1 meter";
+        }
+      }
+    }
+  }
+
+  requestAnimationFrame(loop);
+}
+
+/* ---------- EVENTS ---------- */
+yesBtn.onclick = () => snellenRunning && (currentLine++, showOptotype());
+noBtn.onclick = () => snellenRunning && alert("Test end logic here");
+restartBtn.onclick = resetAll;
+
+init();
+</script>
+</body>
+</html>
